@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>登录/注册</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+		<link href="../css/sy.css" type="text/css" rel="stylesheet"/>
+		<link href="../css/pages/logn.css" rel="stylesheet"/>
+	</head>
+	<body>
+		
+		<!-- 登录框 -->
+		<div class="login_box">
+		    <!-- 切换标签 -->
+		    <div class="tab_wrap">
+		        <span class="tab_item active" data-tab="login" onclick="switchTab('login')">登录</span>
+		        <span class="tab_item" data-tab="register" onclick="switchTab('register')">注册</span>
+		    </div>
+		
+		    <!-- 登录表单 -->
+		    <form id="loginForm" class="form_container" onsubmit="return handleLogin(event)">
+		        <div class="input_group">
+		            <label>用户名</label>
+		            <input type="text" id="loginUser" placeholder="请输入用户名" />
+		        </div>
+		        <div class="input_group">
+		            <label>密码</label>
+		            <input type="password" id="loginPass" placeholder="请输入密码" />
+		        </div>
+		        <button type="submit" class="login_btn">登 录</button>
+		        <p class="switch_link">还没有账号？<a href="javascript:void(0)" onclick="switchTab('register')">立即注册</a></p>
+		    </form>
+		
+		    <!-- 注册表单 -->
+		    <form id="registerForm" class="form_container" style="display:none;" onsubmit="return handleRegister(event)">
+		        <div class="input_group">
+		            <label>用户名</label>
+		            <input type="text" id="regUser" placeholder="请设置用户名（至少2位）" />
+		        </div>
+		        <div class="input_group">
+		            <label>密码</label>
+		            <input type="password" id="regPass" placeholder="请设置密码（至少6位）" />
+		        </div>
+		        <div class="input_group">
+		            <label>确认密码</label>
+		            <input type="password" id="regConfirm" placeholder="请再次输入密码" />
+		        </div>
+		        <button type="submit" class="login_btn">注 册</button>
+		        <p class="switch_link">已有账号？<a href="javascript:void(0)" onclick="switchTab('login')">去登录</a></p>
+		    </form>
+		</div>
+		
+		<!-- 提示消息 -->
+		<div id="msgToast" class="toast"></div>
+		
+		
+		
+		<div class="logo_img">
+				<img src="../img/队徽.png" alt="RIIZE">
+		</div>
+		<div class="logo_img2">
+				<img src="../img/RIIZE-logo.png" alt="RIIZE">
+		</div>
+		<div class="menu_wrap">
+		<div>
+			<p>
+				<a href="../index.html" style="text-decoration:none; color:#333;">
+				<span>关于我们</span>
+				</a> 
+			</p>
+		</div>
+		
+		<div>
+			<p>
+				<a href="./about.html" style="text-decoration:none; color:#333;">
+				<span>详细介绍</span>
+				</a> 
+			</p>
+		</div>
+		
+		<div>
+			<p>
+				<a href="./love.html" style="text-decoration:none; color:#333;">
+				<span>心愿留言墙</span>
+				</a> 
+			</p>
+		</div>
+		
+		<div>
+			<p>
+				<a href="logn.html" style="text-decoration:none; color:#333;">
+				<span>登录/注册</span>
+				</a> 
+			</p>
+		</div>
+		</div>
+		<div class="zhushi">
+			<div>
+				<p>
+					<span>转载内容版权归内容所有，本站原创请注明来源</span><br />
+					<span>vvvdH@WE LITTLE RIIZE</span>
+				</p>
+			</div>
+		</div>
+		<audio id="bgMusic" src="../video/music.MP3" loop></audio>
+		
+		<!-- 音乐控制按钮 -->
+		<button id="musicBtn" onclick="toggleMusic()" style="position:fixed;bottom:120px;right:30px;z-index:999;background:#4A90D9;color:#fff;border:none;border-radius:50%;width:55px;height:55px;font-size:24px;cursor:pointer;box-shadow:0 4px 15px rgba(74,144,217,0.4);transition:all 0.3s;">
+		    🔇
+		</button>
+		<script src="../js/logn.js"></script>
+		<script src="../js/music.js"></script>
+	</body>
+</html>

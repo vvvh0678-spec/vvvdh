@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>心愿墙</title>
+		<link href="../css/sy.css" rel="stylesheet">
+		<link href="../css/pages/love.css" rel="stylesheet">
+	</head>
+	<body>
+		<center>
+			<h1>请留下你的痕迹吧</h1>
+			<canvas id="myCanvas" >您的浏览器不支持Canvas，请升级浏览器</canvas>
+			<br />
+			<span id="pensize">笔粗</span>
+			<input type="range" min="1"max="20"value="5" oninput="mypen()" id="pen"/>
+			<span>|颜色</span>
+			<input type="color" id="mycolor" oninput="mycolor()"/>
+			<span>|盖章</span>
+			<select id="zhangSelect" onchange="changeZhang()">
+			    <option value="../img/印章/1.png">印章1</option>
+			    <option value="../img/印章/2.png">印章2</option>
+			    <option value="../img/印章/3.png">印章3</option>
+			    <option value="../img/印章/4.png">印章4</option>
+				<option value="../img/印章/6.png">印章5</option>
+				<option value="../img/印章/7.png">印章6</option>
+			</select>
+			<input type="image" id="zhangImg" src="../img/印章/1.png" width="30" height="30" onclick="zhang()">
+			<span>| 签名内容</span>
+			<input type="text" id="signText" value="请输入签名" style="border:2px solid #4d3f37; border-radius:20px; padding:5px 15px; font-size:14px; width:150px;" />
+			<input type="button" value="确认" onclick="setSignText()" />
+			<input type="button" value="签名" onclick="myname()" />
+			<input type="button" value="清空画布" onclick="clik()">
+		</center>
+		
+
+		
+		<div class="logo_img">
+				<img src="../img/队徽.png" alt="RIIZE">
+		</div>
+		<div class="logo_img2">
+				<img src="../img/RIIZE-logo.png" alt="RIIZE">
+		</div>
+		<div class="menu_wrap">
+		<div>
+			<p>
+				<a href="../index.html" style="text-decoration:none; color:#333;">
+				<span>关于我们</span>
+				</a> 
+			</p>
+		</div>
+		
+		<div>
+			<p>
+				<a href="about.html" style="text-decoration:none; color:#333;">
+				<span>详细介绍</span>
+				</a> 
+			</p>
+		</div>
+		
+		<div>
+			<p>
+				<a href="love.html" style="text-decoration:none; color:#333;">
+				<span>心愿留言墙</span>
+				</a> 
+			</p>
+		</div>
+		
+		<div>
+			<p>
+				<a href="logn.html" style="text-decoration:none; color:#333;">
+				<span>登录/注册</span>
+				</a> 
+			</p>
+		</div>
+		</div>
+		<div class="zhushi">
+			<div>
+				<p>
+					<span>转载内容版权归内容所有，本站原创请注明来源</span><br />
+					<span>vvvdH@WE LITTLE RIIZE</span>
+				</p>
+			</div>
+		</div>
+		            <div class="tool_row wish_actions">
+		                <input type="button" value="💾 保存心愿" onclick="saveDrawing()" class="btn btn-save" />
+		                <input type="button" value="📋 查看心愿墙" onclick="showWall()" class="btn btn-wall" />
+		            </div>
+		        </div>
+				
+        <!-- ===== 心愿墙展示区域 ===== -->
+        <div id="wishWall" class="wish_wall">
+            <h2>💫 心愿墙</h2>
+            <div id="wishGallery" class="wish_gallery"></div>
+            <button onclick="document.getElementById('wishWall').style.display='none'" class="btn_close_wall">关闭</button>
+        </div>
+    </center>
+		
+		<script src="../js/yinzhang.js"></script>
+	</body>
+</html>
